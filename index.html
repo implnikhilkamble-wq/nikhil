@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Nucllex — DJ & Music Producer. Bookings, releases, and official links." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <title>Nucllex — Official</title>
+
+  <style>
+    :root{
+      --bg:#0b0f1a;
+      --card:#121a2a;
+      --text:#eaf0ff;
+      --muted:rgba(234,240,255,.72);
+      --line:rgba(234,240,255,.12);
+      --brand1:#7c3aed;
+      --brand2:#06b6d4;
+      --ok:#22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(124,58,237,.35), transparent 55%),
+        radial-gradient(900px 600px at 90% 0%, rgba(6,182,212,.25), transparent 55%),
+        radial-gradient(700px 500px at 70% 110%, rgba(34,197,94,.15), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:0 18px}
+
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(11,15,26,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+    }
+    .logo{
+      display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.3px;
+    }
+    .logo-badge{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg,var(--brand1),var(--brand2));
+      box-shadow: var(--shadow);
+    }
+    .nav-links{display:flex;gap:16px;align-items:center}
+    .nav-links a{
+      color:var(--muted);font-weight:650;font-size:14px;
+      padding:10px 10px;border-radius:12px;
+    }
+    .nav-links a:hover{color:var(--text);background:rgba(234,240,255,.06)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 14px;border-radius:14px;
+      font-weight:800;font-size:14px;
+      border:1px solid var(--line);
+      background: rgba(234,240,255,.06);
+      color:var(--text);
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px);background: rgba(234,240,255,.10)}
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg,var(--brand1),var(--brand2));
+    }
+    .btn.ok{
+      border:none;
+      background: linear-gradient(135deg, var(--ok), #16a34a);
+      color:#06130a;
+    }
+    .hamburger{display:none}
+
+    /* HERO */
+    .hero{padding:58px 0 28px}
+    .hero-grid{
+      display:grid;gap:18px;
+      grid-template-columns: 1.25fr .75fr;
+      align-items:stretch;
+    }
+    .card{
+      background: rgba(18,26,42,.75);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-left{padding:28px}
+    .kicker{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background: rgba(234,240,255,.05);
+      font-weight:750;font-size:13px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;
+      background: linear-gradient(135deg,var(--brand1),var(--brand2));
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px;line-height:1.08;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+      max-width: 62ch;
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .stats{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;
+    }
+    .stat{
+      padding:14px;border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(234,240,255,.04);
+    }
+    .stat b{display:block;font-size:18px}
+    .stat span{color:var(--muted);font-size:12px}
+
+    .hero-right{padding:18px;display:flex;flex-direction:column;gap:12px}
+    .pfp{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(500px 300px at 20% 10%, rgba(124,58,237,.35), transparent 55%),
+        radial-gradient(500px 300px at 80% 30%, rgba(6,182,212,.25), transparent 55%),
+        rgba(234,240,255,.04);
+      height: 220px;
+      position:relative;
+    }
+    .pfp::after{
+      content:"Add your photo here";
+      position:absolute;inset:0;
+      display:flex;align-items:center;justify-content:center;
+      color:rgba(234,240,255,.65);
+      font-weight:800;
+    }
+    .quick{
+      display:grid;gap:10px;
+    }
+    .quick a{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 14px;border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(234,240,255,.04);
+      color:var(--text);
+      font-weight:750;
+    }
+    .quick a span{color:var(--muted);font-weight:650;font-size:13px}
+
+    /* SECTIONS */
+    section{padding:42px 0}
+    .section-title{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;
+    }
+    .section-title h2{
+      margin:0;font-size:26px;letter-spacing:-.3px
+    }
+    .section-title p{margin:0;color:var(--muted);max-width:70ch}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .tile{padding:18px}
+    .tile h3{margin:0 0 6px;font-size:18px}
+    .tile p{margin:0;color:var(--muted);font-size:14px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(234,240,255,.04);
+      color:var(--muted);
+      font-weight:750;font-size:12px;
+      margin-top:12px;
+    }
+
+    /* MUSIC */
+    .track{
+      display:flex;gap:14px;align-items:center;justify-content:space-between;
+      padding:14px 16px;border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(234,240,255,.04);
+    }
+    .track b{display:block}
+    .track small{color:var(--muted)}
+    .track .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .mini{
+      padding:10px 12px;border-radius:12px;font-weight:850;font-size:13px;
+      border:1px solid var(--line);background: rgba(234,240,255,.06);
+    }
+    .mini:hover{background: rgba(234,240,255,.10)}
+
+    /* GALLERY */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .ph{
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(234,240,255,.04);
+      height: 130px;
+      position:relative;
+      overflow:hidden;
+    }
+    .ph::after{
+      content:"Image";
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      color:rgba(234,240,255,.55);
+      font-weight:800;
+    }
+
+    /* CONTACT */
+    form{display:grid;gap:10px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(234,240,255,.04);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:120px;resize:vertical}
+    .note{color:var(--muted);font-size:12px;margin-top:10px}
+
+    /* FOOTER */
+    footer{
+      padding:28px 0 40px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+
+    /* FLOATING WHATSAPP */
+    .wa{
+      position:fixed;right:18px;bottom:18px;z-index:60;
+      display:flex;gap:10px;align-items:center;
+      padding:12px 14px;border-radius:999px;
+      background: linear-gradient(135deg,var(--ok),#16a34a);
+      color:#06130a;font-weight:900;
+      box-shadow: var(--shadow);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      h1{font-size:38px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .nav-links{display:none}
+      .hamburger{display:inline-flex}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="logo">
+        <div class="logo-badge"></div>
+        <div>
+          <div style="font-size:14px;opacity:.85">Official</div>
+          <div style="font-size:16px;font-weight:900">Nucllex</div>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#music">Music</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="btn primary" href="#contact">Book Now</a>
+      </div>
+
+      <a class="btn hamburger" href="#menu" onclick="toggleMenu(event)">Menu</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="card hero-left">
+          <div class="kicker"><span class="dot"></span> DJ • Music Producer • Live Performances</div>
+          <h1>Nucllex</h1>
+          <p class="sub">
+            High-energy sets, clean transitions, and original productions.
+            Book for clubs, private events, weddings, and brand shows.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#music">Listen Now</a>
+            <a class="btn" href="#services">Services</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><b>100+</b><span>Sets / Gigs</span></div>
+            <div class="stat"><b>Original</b><span>Tracks & Remixes</span></div>
+            <div class="stat"><b>Mumbai</b><span>Based • Available Pan-India</span></div>
+          </div>
+        </div>
+
+        <div class="card hero-right">
+          <div class="pfp" aria-label="Profile image placeholder"></div>
+
+          <div class="quick">
+            <!-- Replace these links with your real links -->
+            <a href="#" target="_blank" rel="noreferrer">
+              <div>
+                <b>Spotify</b><br><span>Artist Profile</span>
+              </div>
+              <span>→</span>
+            </a>
+            <a href="#" target="_blank" rel="noreferrer">
+              <div>
+                <b>YouTube</b><br><span>Music Videos</span>
+              </div>
+              <span>→</span>
+            </a>
+            <a href="#" target="_blank" rel="noreferrer">
+              <div>
+                <b>Instagram</b><br><span>Reels & Updates</span>
+              </div>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>About</h2>
+          <p>Short, powerful bio—brand friendly and professional.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card tile">
+          <h3>Bio</h3>
+          <p>
+            Nucllex is a Mumbai-based DJ & Music Producer known for clean mixes, crowd-reading,
+            and high-impact drops. Specializing in club & festival energy with a signature sound.
+          </p>
+          <div class="pill">Genres: EDM • Hip-Hop • Bollywood • Commercial</div>
+        </div>
+
+        <div class="card tile">
+          <h3>Highlights</h3>
+          <p>
+            • Club / Lounge performances<br>
+            • Private events & weddings<br>
+            • Brand activations & corporate shows<br>
+            • Custom edits for your event
+          </p>
+          <div class="pill">Available for bookings</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <section id="music">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Music</h2>
+          <p>Apne tracks/links yaha update karo. Buttons click pe aapke real URLs open honge.</p>
+        </div>
+      </div>
+
+      <div class="card tile" style="display:grid;gap:12px">
+        <div class="track">
+          <div>
+            <b>Latest Release — Track Name</b>
+            <small>2026 • Single</small>
+          </div>
+          <div class="actions">
+            <a class="mini" href="#" target="_blank" rel="noreferrer">Spotify</a>
+            <a class="mini" href="#" target="_blank" rel="noreferrer">Apple Music</a>
+            <a class="mini" href="#" target="_blank" rel="noreferrer">YouTube</a>
+          </div>
+        </div>
+
+        <div class="track">
+          <div>
+            <b>Popular Track — Track Name</b>
+            <small>Remix / Original</small>
+          </div>
+          <div class="actions">
+            <a class="mini" href="#" target="_blank" rel="noreferrer">Listen</a>
+            <a class="mini" href="#" target="_blank" rel="noreferrer">Download Press Kit</a>
+          </div>
+        </div>
+
+        <div class="track">
+          <div>
+            <b>DJ Set — Live Mix</b>
+            <small>Club / Event Recording</small>
+          </div>
+          <div class="actions">
+            <a class="mini" href="#" target="_blank" rel="noreferrer">Watch</a>
+            <a class="mini" href="#" target="_blank" rel="noreferrer">Share</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Services</h2>
+          <p>Clear packages = zyada bookings. Aap rates/terms baad me add kar sakte ho.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card tile">
+          <h3>DJ Booking</h3>
+          <p>Club nights, private parties, weddings, corporate events—pro sound & transitions.</p>
+          <div class="pill">Duration: 60–180 mins</div>
+        </div>
+
+        <div class="card tile">
+          <h3>Music Production</h3>
+          <p>Original tracks, remixes, custom intros, and edits tailored to your vibe.</p>
+          <div class="pill">Deliverables: WAV/MP3</div>
+        </div>
+
+        <div class="card tile">
+          <h3>Brand / Corporate</h3>
+          <p>Clean, family-friendly sets, planned flow, and punctual show execution.</p>
+          <div class="pill">Pan-India availability</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Gallery</h2>
+          <p>Yaha aap apne event photos add karoge (abhi placeholders hai).</p>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="ph"></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+        <div class="ph"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Contact / Booking</h2>
+          <p>Form submit hone par abhi “mail app” open hota hai (backend nahi chahiye).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card tile">
+          <h3>Send a message</h3>
+          <form id="contactForm">
+            <input name="name" placeholder="Your Name" required />
+            <input name="phone" placeholder="Phone / WhatsApp" required />
+            <input name="city" placeholder="City" />
+            <textarea name="message" placeholder="Event date, venue, timing, and requirements..." required></textarea>
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+          <div class="note">
+            Tip: Email & WhatsApp link niche JS me set kar do.
+          </div>
+        </div>
+
+        <div class="card tile">
+          <h3>Direct</h3>
+          <p style="margin-bottom:12px">
+            <b>Email:</b> <span style="color:var(--muted)">nucllexofficial@email.com</span><br/>
+            <b>WhatsApp:</b> <span style="color:var(--muted)">+91 90000 00000</span><br/>
+            <b>Location:</b> <span style="color:var(--muted)">Mumbai, India</span>
+          </p>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn ok" id="waBtn" href="#" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a class="btn" href="#" target="_blank" rel="noreferrer">Instagram</a>
+            <a class="btn" href="#" target="_blank" rel="noreferrer">YouTube</a>
+          </div>
+
+          <div class="note">
+            Press kit / EPK link bhi yaha add kar sakte ho.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Nucllex. All rights reserved.</div>
+      <div style="opacity:.9">Made with ❤️ • Official Website</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa" id="waFloat" href="#" target="_blank" rel="noreferrer">WhatsApp Booking →</a>
+
+  <script>
+    // ✅ SET YOUR DETAILS HERE
+    const WHATSAPP_NUMBER = "919000000000"; // countrycode+number (no +)
+    const BOOKING_EMAIL = "nucllexofficial@email.com";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function buildWhatsAppLink(text){
+      const msg = encodeURIComponent(text);
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + msg;
+    }
+
+    // WhatsApp buttons
+    const waLink = buildWhatsAppLink("Hi Nucllex, I want to book you for an event.");
+    document.getElementById("waBtn").href = waLink;
+    document.getElementById("waFloat").href = waLink;
+
+    // Mobile menu quick toggle (simple)
+    function toggleMenu(e){
+      e.preventDefault();
+      const nav = document.getElementById("navLinks");
+      if(!nav) return;
+      const visible = nav.style.display === "flex";
+      nav.style.display = visible ? "none" : "flex";
+      nav.style.flexDirection = "column";
+      nav.style.gap = "8px";
+      nav.style.padding = "12px";
+      nav.style.position = "absolute";
+      nav.style.right = "18px";
+      nav.style.top = "64px";
+      nav.style.background = "rgba(11,15,26,.92)";
+      nav.style.border = "1px solid rgba(234,240,255,.12)";
+      nav.style.borderRadius = "16px";
+      nav.style.width = "220px";
+    }
+    window.toggleMenu = toggleMenu;
+
+    // Contact form: opens email client with prefilled message
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = data.get("name");
+      const phone = data.get("phone");
+      const city = data.get("city");
+      const message = data.get("message");
+
+      const subject = encodeURIComponent("Booking Inquiry — " + name);
+      const body = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Phone/WhatsApp: " + phone + "\n" +
+        "City: " + (city || "-") + "\n\n" +
+        "Message:\n" + message + "\n"
+      );
+
+      window.location.href = `mailto:${BOOKING_EMAIL}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
